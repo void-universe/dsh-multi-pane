@@ -52,6 +52,10 @@ This repository also publishes a format-1 plugin index for DSH's experimental **
 
 The index pins the exact commit of each listed version, so an install from Discover is reproducible.
 
+## Feedback
+
+Announcement and questions: [DeepSeek Harness Discussions #14702](https://github.com/deepseek-ai/deepseek-harness/discussions/14702).
+
 ## Limits
 
 - The grid replaces the main column; it is not a split view beside the ordinary Conversation.

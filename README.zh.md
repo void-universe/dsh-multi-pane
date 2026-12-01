@@ -41,6 +41,10 @@ dsh plugin --profile <profile> add ./dsh-multi-pane-1.0.5.tgz
 1. 在 **Plugins** 里启用随 DSH 附带的 experimental plugin market 组合；
 2. 在 **Discover** 里添加索引地址：`https://void-universe.github.io/dsh-multi-pane/index.json`。
 
+## 反馈
+
+发布帖与讨论：[DSH Discussions #14702](https://github.com/deepseek-ai/deepseek-harness/discussions/14702)。
+
 ## 已知限制
 
 - 网格替换主区域，不是与普通对话并排的分屏。
