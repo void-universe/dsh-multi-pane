@@ -1,0 +1,3 @@
+- insert:
+    - id: multi-pane
+      name: '@local/dsh-multi-pane'

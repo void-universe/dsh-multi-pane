@@ -1,0 +1,7 @@
+{
+  "meta": {
+    "title": "Multi-window workspace",
+    "description": "Run up to four sessions side by side in one, two, or four panes and send to each without leaving the page.",
+    "detail": "docs/DETAIL.md"
+  }
+}
