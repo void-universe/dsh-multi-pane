@@ -2,6 +2,10 @@
 
 The **Multi-window** entry at the bottom of the left Sidebar opens a grid of conversation panes in the main column.
 
+![A 2×2 grid in the running app](screenshot-2x2.png)
+
+*A 2×2 grid in the running app; pane contents and both side panels are blurred (the capture predates the column/row toolbar).*
+
 ## Layouts
 
 Two toolbar controls choose the number of **columns** and **rows**, each from 1 to 3, so every size from a single pane up to a 3×3 grid of nine is available:
