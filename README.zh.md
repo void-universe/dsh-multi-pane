@@ -16,7 +16,7 @@ dsh plugin --profile <profile> add github:void-universe/dsh-multi-pane
 dsh plugin --profile <profile> add ./dsh-multi-pane
 
 # 从打好的 tarball（在 Releases 页面下载）
-dsh plugin --profile <profile> add ./dsh-multi-pane-1.0.6.tgz
+dsh plugin --profile <profile> add ./dsh-multi-pane-1.0.7.tgz
 ```
 
 装完刷新页面，左侧栏底部会出现 **多窗口** 入口。

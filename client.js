@@ -27,6 +27,7 @@ window.__ModuleLoader__.load({
         'panel.label': '多窗口',
         'page.title': '多窗口工作台',
         'page.return': '返回对话',
+        'page.clear': '清空窗口',
         'axis.columns': '列',
         'axis.rows': '行',
         'cell.pick': '选择会话',
@@ -44,6 +45,7 @@ window.__ModuleLoader__.load({
         'panel.label': 'Multi-window',
         'page.title': 'Multi-window',
         'page.return': 'Back to conversation',
+        'page.clear': 'Clear panes',
         'axis.columns': 'Columns',
         'axis.rows': 'Rows',
         'cell.pick': 'Pick a session',
@@ -553,6 +555,14 @@ window.__ModuleLoader__.load({
           ),
           h('span', { className: cn('spacer') }),
           notice === '' ? null : h('span', { className: cn('notice'), role: 'status' }, notice),
+          h('button', {
+            className: cn('action'),
+            type: 'button',
+            onClick: () => {
+              setNotice('');
+              setState(prev => ({ ...prev, cells: emptyCells() }));
+            },
+          }, t('page.clear')),
           h('button', {
             className: cn('action'),
             type: 'button',
