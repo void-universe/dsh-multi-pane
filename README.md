@@ -41,9 +41,9 @@ Panes are cheap but not free: each visible pane keeps a live Conversation view, 
 
 ## Screenshot
 
-![A 3×3 grid in the running app](docs/screenshot-3x3.png)
+![A 3×3 grid in the running app](docs/screenshot-3x3-masked.png)
 
-A 3×3 grid in the running app: nine panes, two of them holding a real conversation and the rest waiting for one. The left sidebar and account avatar are masked.
+A 3×3 grid in the running app: nine panes, two of them holding a real conversation and the rest waiting for one. The left sidebar, account avatar, and the Workstream conversation's text are masked.
 
 ## How it works
 

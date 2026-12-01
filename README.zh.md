@@ -32,9 +32,9 @@ dsh plugin --profile <profile> add ./dsh-multi-pane-1.0.7.tgz
 
 ## 截图
 
-![运行中的 3×3 网格](docs/screenshot-3x3.png)
+![运行中的 3×3 网格](docs/screenshot-3x3-masked.png)
 
-运行中的 3×3 网格：九个窗口，其中两个开着真实会话，其余等待选择会话。左侧栏和账户头像已打码。
+运行中的 3×3 网格：九个窗口，其中两个开着真实会话，其余等待选择会话。左侧栏、账户头像，以及 Workstream 那个会话的文字已打码。
 
 ## 实现方式
 

@@ -4,9 +4,9 @@ I built a small Web-UI bundle that turns the main column into a grid of conversa
 
 **Why:** when a backtest runs in one session, a strategy edit sits in another, and docs lookups in a third, switching back and forth breaks the flow. The grid keeps them all visible at once.
 
-![A 3×3 grid in the running app](https://void-universe.github.io/dsh-multi-pane/screenshot-3x3.png)
+![A 3×3 grid in the running app](https://void-universe.github.io/dsh-multi-pane/screenshot-3x3-masked.png)
 
-*A 3×3 grid — the maximum — in the running app: nine panes, two holding conversations. The left sidebar and avatar are masked.*
+*A 3×3 grid — the maximum — in the running app: nine panes, two holding conversations. The left sidebar, avatar, and the Workstream conversation's text are masked.*
 
 **What a pane does:** each pane binds its own Session — transcript, composer, attachments, approvals, and Stop all work in place — so several Sessions run side by side. The bar at the top of each pane picks that pane's Session from a themed menu, a green dot marks a running turn, and one Session never lands in two panes (picking it swaps the two panes instead of opening a second editor).
 

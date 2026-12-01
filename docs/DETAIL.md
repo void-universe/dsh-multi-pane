@@ -2,9 +2,9 @@
 
 The **Multi-window** entry at the bottom of the left Sidebar opens a grid of conversation panes in the main column.
 
-![A 3×3 grid in the running app](screenshot-3x3.png)
+![A 3×3 grid in the running app](screenshot-3x3-masked.png)
 
-*A 3×3 grid in the running app: nine panes, two holding conversations. The left sidebar and avatar are masked.*
+*A 3×3 grid in the running app: nine panes, two holding conversations. The left sidebar, avatar, and the Workstream conversation's text are masked.*
 
 ## Layouts
 
