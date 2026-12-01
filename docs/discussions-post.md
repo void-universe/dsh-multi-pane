@@ -4,6 +4,10 @@ I built a small Web-UI bundle that turns the main column into a grid of conversa
 
 **Why:** when a backtest runs in one session, a strategy edit sits in another, and docs lookups in a third, switching back and forth breaks the flow. The grid keeps them all visible at once.
 
+![A 2×2 grid in the running app](https://raw.githubusercontent.com/void-universe/dsh-multi-pane/main/docs/screenshot-2x2.png)
+
+*A 2×2 grid in the running app. Message text, session titles, and both side panels are covered with bars; the layout and composers stay visible. (The capture predates the column/row toolbar.)*
+
 **What a pane does:** each pane binds its own Session — transcript, composer, attachments, approvals, and Stop all work in place — so several Sessions run side by side. The bar at the top of each pane picks that pane's Session from a themed menu, a green dot marks a running turn, and one Session never lands in two panes (picking it swaps the two panes instead of opening a second editor).
 
 **How it works:** each pane retains its Session with `ctx.sessions.retain()`, binds it through the framework's `SessionProvider`, and renders the shared `conversation.content` Component Factory in its `embedded` variant — the same mechanism the right Sidebar uses for a subagent conversation tab. The bundle therefore has no Host code: `index.js` exports an empty `apply()` and the whole surface lives in `client.js`, loaded through `dsh.client`.
