@@ -1,8 +1,12 @@
-# dsh-multi-pane — up to 3×3 live conversation panes
+ dsh-multi-pane — up to 3×3 live conversation panes
 
 I built a small Web-UI bundle that turns the main column into a grid of conversation panes: 1 to 9 of them (columns 1–3 × rows 1–3).
 
 **Why:** when a backtest runs in one session, a strategy edit sits in another, and docs lookups in a third, switching back and forth breaks the flow. The grid keeps them all visible at once.
+
+![A 2×2 grid in the running app](https://raw.githubusercontent.com/void-universe/dsh-multi-pane/main/docs/screenshot-2x2.png)
+
+*A 2×2 grid in the running app. Pane contents and both side panels are blurred on purpose; the capture predates the column/row toolbar, so it still shows the preset layouts.*
 
 **What a pane does:** each pane binds its own Session — transcript, composer, attachments, approvals, and Stop all work in place — so several Sessions run side by side. The bar at the top of each pane picks that pane's Session from a themed menu, a green dot marks a running turn, and one Session never lands in two panes (picking it swaps the two panes instead of opening a second editor).
 
@@ -11,7 +15,7 @@ I built a small Web-UI bundle that turns the main column into a grid of conversa
 **Install:**
 
 ```
-dsh plugin --profile <profile> add github:void-universe/dsh-multi-pane#v1.0.5
+dsh plugin --profile <profile> add github:void-universe/dsh-multi-pane#v1.0.6
 ```
 
 Plain JavaScript, so there is no build step and no pnpm build allowance. Reload the Web page afterwards; **Multi-window** appears at the bottom of the left sidebar.
@@ -30,4 +34,4 @@ Plain JavaScript, so there is no build step and no pnpm build allowance. Reload 
 
 实现上每格用 `SessionProvider` 绑定会话，再渲染共享的 `conversation.content` 的 `embedded` 变体——和右侧栏的子代理会话页签同一套机制，因此插件没有宿主端代码。
 
-安装：`dsh plugin --profile <profile> add github:void-universe/dsh-multi-pane#v1.0.5`，刷新页面后左侧栏底部出现「多窗口」。
+安装：`dsh plugin --profile <profile> add github:void-universe/dsh-multi-pane#v1.0.6`，刷新页面后左侧栏底部出现「多窗口」。
