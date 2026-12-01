@@ -39,6 +39,12 @@ The bundle declares no `dsh` peer dependency and activates only in the Web clien
 
 Panes are cheap but not free: each visible pane keeps a live Conversation view, so a 3×3 grid is nine subscriptions and nine composers. Use the sizes you need.
 
+## Screenshot
+
+![A 2×2 grid in the running app](docs/screenshot-2x2.png)
+
+A 2×2 grid in the running DeepSeek Harness window (taken from an earlier build, so its toolbar still shows the preset layouts). Pane contents and both side panels are blurred on purpose.
+
 ## How it works
 
 Each pane retains its Session with `ctx.sessions.retain()`, binds it with the framework's `SessionProvider`, and renders the shared `conversation.content` Component Factory in its `embedded` variant — the same mechanism the right Sidebar uses for a subagent conversation tab. The panel therefore needs no Host code: `index.js` only exports an empty `apply()`, and the whole surface lives in `client.js`, loaded as a browser module through `dsh.client`.

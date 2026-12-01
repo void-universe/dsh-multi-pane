@@ -30,6 +30,12 @@ dsh plugin --profile <profile> add ./dsh-multi-pane-1.0.6.tgz
 - 点 **返回对话**，或在左侧栏点任意会话，就离开网格。
 - 布局和每格的会话保存在浏览器本地（`localStorage`，键 `dsh.multi-pane.v1`）；缩小布局只是隐藏多余格子，不会关闭会话。
 
+## 截图
+
+![运行中的 2×2 网格](docs/screenshot-2x2.png)
+
+运行中的 DeepSeek Harness 窗口里的 2×2 网格（截图来自较早的构建，所以工具栏还是旧的预设布局）。格内内容和两侧面板已故意模糊。
+
 ## 实现方式
 
 每个格子先用 `ctx.sessions.retain()` 持有自己的会话，再用框架的 `SessionProvider` 绑定，然后渲染共享的 `conversation.content` Component Factory 的 `embedded` 变体——和右侧栏"子代理会话"页签完全同一套机制。因此插件不需要宿主端代码：`index.js` 只有一个空的 `apply()`，界面全部在 `client.js` 里，作为浏览器模块通过 `dsh.client` 加载。
