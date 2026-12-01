@@ -44,7 +44,7 @@
                                              "source":  {
                                                             "type":  "git",
                                                             "url":  "https://github.com/void-universe/dsh-multi-pane",
-                                                            "commit":  "6e3c37cbb0ea4c6b9d51478a3d487a373522529f"
+                                                            "commit":  "caa5f2867af41e0ca20cd7c4d2f1708bd84a31ab"
                                                         },
                                              "engines":  {
 
