@@ -1,72 +1,80 @@
 {
-  "format": 1,
-  "title": {
-    "en": "Jiajun Xie's DSH plugins",
-    "zh": "Jiajun Xie 的 DSH 插件"
-  },
-  "description": {
-    "en": "Small bundles for the DeepSeek Harness web client.",
-    "zh": "DeepSeek Harness Web 客户端的小型插件。"
-  },
-  "metadata": {},
-  "plugins": [
-    {
-      "name": "dsh-multi-pane",
-      "title": {
-        "en": "Multi-window workspace",
-        "zh": "多窗口工作台"
-      },
-      "description": {
-        "en": "Turns the main column into a grid of 1-3 columns by 1-3 rows of live conversation panes, up to nine. Each pane keeps its own Session, so several Sessions run side by side.",
-        "zh": "把主区域变成 1–3 列 × 1–3 行的多窗口网格（最多 3×3 九窗口），每个窗口绑定自己的会话，多个会话可以同时运行。"
-      },
-      "icon": "icon.svg",
-      "author": "Jiajun Xie",
-      "homepage": "https://github.com/void-universe/dsh-multi-pane#readme",
-      "repository": {
-        "url": "https://github.com/void-universe/dsh-multi-pane"
-      },
-      "metadata": {
-        "keywords": [
-          "multi-window",
-          "grid",
-          "panes",
-          "workspace",
-          "conversation"
-        ]
-      },
-      "versions": [
-        {
-          "version": "1.0.6",
-          "publishTimestamp": 1796140900,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/void-universe/dsh-multi-pane",
-            "commit": "f4c6770a13a01f178997f4ed2941c83a6f05d3b6"
-          },
-          "engines": {}
-        },
-        {
-          "version": "1.0.5",
-          "publishTimestamp": 1796139777,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/void-universe/dsh-multi-pane",
-            "commit": "d24f6ce9e7ea49d2723d2f1d8fc89e5c87eb5d6e"
-          },
-          "engines": {}
-        },
-        {
-          "version": "1.0.4",
-          "publishTimestamp": 1796139585,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/void-universe/dsh-multi-pane",
-            "commit": "ed899b82477884ffae1a11bbaba8b7a12f944217"
-          },
-          "engines": {}
-        }
-      ]
-    }
-  ]
+    "format":  1,
+    "title":  {
+                  "en":  "Jiajun Xie\u0027s DSH plugins",
+                  "zh":  "Jiajun Xie 的 DSH 插件"
+              },
+    "description":  {
+                        "en":  "Small bundles for the DeepSeek Harness web client.",
+                        "zh":  "DeepSeek Harness Web 客户端的小型插件。"
+                    },
+    "metadata":  {
+
+                 },
+    "plugins":  [
+                    {
+                        "name":  "dsh-multi-pane",
+                        "title":  {
+                                      "en":  "Multi-window workspace",
+                                      "zh":  "多窗口工作台"
+                                  },
+                        "description":  {
+                                            "en":  "Turns the main column into a grid of 1-3 columns by 1-3 rows of live conversation panes, up to nine. Each pane keeps its own Session, so several Sessions run side by side.",
+                                            "zh":  "把主区域变成 1–3 列 × 1–3 行的多窗口网格（最多 3×3 九窗口），每个窗口绑定自己的会话，多个会话可以同时运行。"
+                                        },
+                        "icon":  "icon.svg",
+                        "author":  "Jiajun Xie",
+                        "homepage":  "https://github.com/void-universe/dsh-multi-pane#readme",
+                        "repository":  {
+                                           "url":  "https://github.com/void-universe/dsh-multi-pane"
+                                       },
+                        "metadata":  {
+                                         "keywords":  [
+                                                          "multi-window",
+                                                          "grid",
+                                                          "panes",
+                                                          "workspace",
+                                                          "conversation"
+                                                      ]
+                                     },
+                        "versions":  [
+                                         {
+                                             "version":  "1.0.7",
+                                             "publishTimestamp":  1796141663,
+                                             "source":  {
+                                                            "type":  "git",
+                                                            "url":  "https://github.com/void-universe/dsh-multi-pane",
+                                                            "commit":  "6e3c37cbb0ea4c6b9d51478a3d487a373522529f"
+                                                        },
+                                             "engines":  {
+
+                                                         }
+                                         },
+                                         {
+                                             "version":  "1.0.6",
+                                             "publishTimestamp":  1796140900,
+                                             "source":  {
+                                                            "type":  "git",
+                                                            "url":  "https://github.com/void-universe/dsh-multi-pane",
+                                                            "commit":  "f4c6770a13a01f178997f4ed2941c83a6f05d3b6"
+                                                        },
+                                             "engines":  {
+
+                                                         }
+                                         },
+                                         {
+                                             "version":  "1.0.5",
+                                             "publishTimestamp":  1796139777,
+                                             "source":  {
+                                                            "type":  "git",
+                                                            "url":  "https://github.com/void-universe/dsh-multi-pane",
+                                                            "commit":  "d24f6ce9e7ea49d2723d2f1d8fc89e5c87eb5d6e"
+                                                        },
+                                             "engines":  {
+
+                                                         }
+                                         }
+                                     ]
+                    }
+                ]
 }
