@@ -1,6 +1,6 @@
 {
   "name": "dsh-multi-pane",
-  "version": "1.0.3",
+  "version": "1.0.4",
   "type": "module",
   "description": "Multi-window grid for the DeepSeek Harness web client: run up to four conversations side by side.",
   "license": "MIT",

@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Multi-window grid">
+  <rect width="64" height="64" rx="14" fill="#1f6feb"/>
+  <g fill="none" stroke="#ffffff" stroke-width="3" stroke-linejoin="round">
+    <rect x="11" y="13" width="42" height="38" rx="6"/>
+    <path d="M32 13v38M11 32h42"/>
+  </g>
+  <circle cx="21.5" cy="22.5" r="2.6" fill="#ffffff" opacity="0.9"/>
+  <circle cx="42.5" cy="41.5" r="2.6" fill="#ffffff" opacity="0.9"/>
+</svg>

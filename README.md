@@ -1,8 +1,12 @@
 # dsh-multi-pane
 
+English | [中文](README.zh.md)
+
 A DeepSeek Harness (DSH) Web-UI bundle that turns the main column into a grid of live conversation panes: **1, 2 (side by side), 2 (stacked), or 2×2**.
 
 Each pane holds its own Session — transcript, composer, attachments, approvals, and Stop all work in place — so several Sessions can run at the same time without switching pages.
+
+![Layouts](docs/layouts.svg)
 
 ## Install
 
@@ -13,8 +17,8 @@ dsh plugin --profile <profile> add github:void-universe/dsh-multi-pane
 # from a local checkout
 dsh plugin --profile <profile> add ./dsh-multi-pane
 
-# from a packed tarball
-dsh plugin --profile <profile> add ./dsh-multi-pane-1.0.3.tgz
+# from a packed tarball (attached to each release)
+dsh plugin --profile <profile> add ./dsh-multi-pane-1.0.4.tgz
 
 # from npm, once published
 dsh plugin --profile <profile> add dsh-multi-pane
@@ -36,6 +40,15 @@ The bundle declares no `dsh` peer dependency and activates only in the Web clien
 ## How it works
 
 Each pane retains its Session with `ctx.sessions.retain()`, binds it with the framework's `SessionProvider`, and renders the shared `conversation.content` Component Factory in its `embedded` variant — the same mechanism the right Sidebar uses for a subagent conversation tab. The panel therefore needs no Host code: `index.js` only exports an empty `apply()`, and the whole surface lives in `client.js`, loaded as a browser module through `dsh.client`.
+
+## From the plugin market (experimental)
+
+This repository also publishes a format-1 plugin index for DSH's experimental **Discover** tab:
+
+1. Enable the shipped *experimental plugin market* bundle in **Plugins**.
+2. In **Discover**, add the index URL `https://void-universe.github.io/dsh-multi-pane/index.json`.
+
+The index pins the exact commit of each listed version, so an install from Discover is reproducible.
 
 ## Limits
 
