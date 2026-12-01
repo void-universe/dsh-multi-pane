@@ -1,4 +1,4 @@
- dsh-multi-pane — up to 3×3 live conversation panes
+# dsh-multi-pane — up to 3×3 live conversation panes
 
 I built a small Web-UI bundle that turns the main column into a grid of conversation panes: 1 to 9 of them (columns 1–3 × rows 1–3).
 
