@@ -18,7 +18,7 @@ dsh plugin --profile <profile> add github:void-universe/dsh-multi-pane
 dsh plugin --profile <profile> add ./dsh-multi-pane
 
 # from a packed tarball (attached to each release)
-dsh plugin --profile <profile> add ./dsh-multi-pane-1.0.5.tgz
+dsh plugin --profile <profile> add ./dsh-multi-pane-1.0.6.tgz
 
 # from npm, once published
 dsh plugin --profile <profile> add dsh-multi-pane
