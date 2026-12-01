@@ -37,6 +37,16 @@
       },
       "versions": [
         {
+          "version": "1.0.6",
+          "publishTimestamp": 1796140900,
+          "source": {
+            "type": "git",
+            "url": "https://github.com/void-universe/dsh-multi-pane",
+            "commit": "f4c6770a13a01f178997f4ed2941c83a6f05d3b6"
+          },
+          "engines": {}
+        },
+        {
           "version": "1.0.5",
           "publishTimestamp": 1796139777,
           "source": {
@@ -53,16 +63,6 @@
             "type": "git",
             "url": "https://github.com/void-universe/dsh-multi-pane",
             "commit": "ed899b82477884ffae1a11bbaba8b7a12f944217"
-          },
-          "engines": {}
-        },
-        {
-          "version": "1.0.3",
-          "publishTimestamp": 1796137470,
-          "source": {
-            "type": "git",
-            "url": "https://github.com/void-universe/dsh-multi-pane",
-            "commit": "41e68bf775b8df7d6c9d89b3d2314bb3bf73a708"
           },
           "engines": {}
         }
