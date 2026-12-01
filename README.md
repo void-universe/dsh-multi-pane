@@ -41,9 +41,9 @@ Panes are cheap but not free: each visible pane keeps a live Conversation view, 
 
 ## Screenshot
 
-![A 2×2 grid in the running app](docs/screenshot-2x2.png)
+![A 3×3 grid in the running app](docs/screenshot-3x3.png)
 
-A 2×2 grid in the running app. Message text, session titles, and both side panels are covered with bars, while the pane layout and the composers stay visible. (The capture predates the column/row toolbar, so it still shows the old preset buttons.)
+A 3×3 grid in the running app: nine panes, two of them holding a real conversation and the rest waiting for one. The left sidebar and account avatar are masked.
 
 ## How it works
 

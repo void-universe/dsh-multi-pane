@@ -2,9 +2,9 @@
 
 The **Multi-window** entry at the bottom of the left Sidebar opens a grid of conversation panes in the main column.
 
-![A 2×2 grid in the running app](screenshot-2x2.png)
+![A 3×3 grid in the running app](screenshot-3x3.png)
 
-*A 2×2 grid in the running app; message text, session titles, and the side panels are covered with bars.*
+*A 3×3 grid in the running app: nine panes, two holding conversations. The left sidebar and avatar are masked.*
 
 ## Layouts
 
