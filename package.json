@@ -1,9 +1,8 @@
 {
-  "name": "@local/dsh-multi-pane",
-  "version": "1.0.2",
-  "private": true,
+  "name": "dsh-multi-pane",
+  "version": "1.0.3",
   "type": "module",
-  "description": "Multi-window grid for the dsh web client: run up to four conversations side by side.",
+  "description": "Multi-window grid for the DeepSeek Harness web client: run up to four conversations side by side.",
   "license": "MIT",
   "author": "Jiajun Xie <jiajun.xie.sh@gmail.com>",
   "keywords": [
@@ -15,6 +14,14 @@
     "multi-window",
     "grid"
   ],
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/void-universe/dsh-multi-pane.git"
+  },
+  "homepage": "https://github.com/void-universe/dsh-multi-pane#readme",
+  "bugs": {
+    "url": "https://github.com/void-universe/dsh-multi-pane/issues"
+  },
   "exports": {
     ".": "./index.js",
     "./client": "./client.js",

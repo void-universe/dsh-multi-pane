@@ -7,17 +7,17 @@ Each pane holds its own Session — transcript, composer, attachments, approvals
 ## Install
 
 ```sh
+# from this git host (plain JavaScript, no build step, no pnpm build allowance needed)
+dsh plugin --profile <profile> add github:void-universe/dsh-multi-pane
+
 # from a local checkout
 dsh plugin --profile <profile> add ./dsh-multi-pane
 
 # from a packed tarball
-dsh plugin --profile <profile> add ./dsh-multi-pane-1.0.2.tgz
-
-# from a git host (plain JavaScript, no build step needed)
-dsh plugin --profile <profile> add github:<owner>/dsh-multi-pane
+dsh plugin --profile <profile> add ./dsh-multi-pane-1.0.3.tgz
 
 # from npm, once published
-dsh plugin --profile <profile> add @<scope>/dsh-multi-pane
+dsh plugin --profile <profile> add dsh-multi-pane
 ```
 
 Then reload the Web page. The **Multi-window** entry appears at the bottom of the left sidebar.
