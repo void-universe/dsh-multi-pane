@@ -1,6 +1,6 @@
 # dsh-multi-pane
 
-把 DeepSeek Harness（DSH）Web 界面的主区域变成**多窗口工作台**：单窗口、左右两栏、上下两栏、2×2 四窗口。
+把 DeepSeek Harness（DSH）Web 界面的主区域变成**多窗口工作台**：单窗口到 3×3 九窗口，行列各自可选 1–3。
 
 每个格子绑定自己的会话——对话记录、输入框、附件、审批、停止都在格子里可用，多个会话可以同时运行，不用来回切页面。
 
@@ -16,14 +16,14 @@ dsh plugin --profile <profile> add github:void-universe/dsh-multi-pane
 dsh plugin --profile <profile> add ./dsh-multi-pane
 
 # 从打好的 tarball（在 Releases 页面下载）
-dsh plugin --profile <profile> add ./dsh-multi-pane-1.0.4.tgz
+dsh plugin --profile <profile> add ./dsh-multi-pane-1.0.5.tgz
 ```
 
 装完刷新页面，左侧栏底部会出现 **多窗口** 入口。
 
 ## 使用
 
-- 顶部工具栏切换布局：单窗口、左右两栏、上下两栏、2×2。
+- 顶部工具栏用 **列**、**行** 两个选择器各自选 1–3，所以 1×1、2×1、2×2、3×3 及中间尺寸都能用，最多九个窗口。
 - 每个格子顶部选择它要显示的会话；**新建会话** 会在当前会话所在的 Workspace 里新建一个空会话。
 - 绿点表示该会话正在运行。
 - 选中另一个格子在用的会话会自动交换，保证同一个会话不会同时被两个编辑器编辑。
@@ -44,7 +44,7 @@ dsh plugin --profile <profile> add ./dsh-multi-pane-1.0.4.tgz
 ## 已知限制
 
 - 网格替换主区域，不是与普通对话并排的分屏。
-- 两栏/四窗口时每格约半个主栏宽，窗口较窄时会挤（约 400px 以下不好用）。
+- 两栏时每格约半个主栏宽；3×3 时每格约三分之一宽和三分之一高，只有大窗口才舒服。
 - 会话选择器列出已加载的会话目录，不按 Workspace / 归档分组。
 - 布局是浏览器本地的，不同窗口/设备之间不同步。
 

@@ -15,25 +15,20 @@ window.__ModuleLoader__.load({
     /** Reference-source key used for every Session this panel keeps alive. */
     const SOURCE = 'multiPane';
     const STORAGE_KEY = 'dsh.multi-pane.v1';
-    /** Fixed cell budget: the largest layout uses all of them. */
-    const MAX_CELLS = 4;
-
-    const LAYOUTS = [
-      { id: '1x1', cols: 1, rows: 1, label: 'layout.single' },
-      { id: '2x1', cols: 2, rows: 1, label: 'layout.columns' },
-      { id: '1x2', cols: 1, rows: 2, label: 'layout.rows' },
-      { id: '2x2', cols: 2, rows: 2, label: 'layout.quad' },
-    ];
+    /** The grid tops out at 3 columns × 3 rows, so nine panes. */
+    const MAX_COLS = 3;
+    const MAX_ROWS = 3;
+    const MAX_CELLS = MAX_COLS * MAX_ROWS;
+    const DEFAULT_COLS = 2;
+    const DEFAULT_ROWS = 1;
 
     const DICT = {
       zh: {
         'panel.label': '多窗口',
         'page.title': '多窗口工作台',
         'page.return': '返回对话',
-        'layout.single': '单窗口',
-        'layout.columns': '左右两栏',
-        'layout.rows': '上下两栏',
-        'layout.quad': '2×2',
+        'axis.columns': '列',
+        'axis.rows': '行',
         'cell.pick': '选择会话',
         'cell.new': '新建会话',
         'cell.loading': '正在打开会话…',
@@ -43,16 +38,14 @@ window.__ModuleLoader__.load({
         'cell.empty.hint': '选一个会话，或新建一个，在这里同时运行。',
         'cell.running': '正在运行',
         'create.failed': '新建会话失败，稍后再试。',
-        'page.hint': '每个窗口可以跑不同的会话。',
+        'page.hint': '每个窗口可以跑不同的会话，最多 3×3。',
       },
       en: {
         'panel.label': 'Multi-window',
         'page.title': 'Multi-window',
         'page.return': 'Back to conversation',
-        'layout.single': 'Single',
-        'layout.columns': 'Side by side',
-        'layout.rows': 'Stacked',
-        'layout.quad': '2×2',
+        'axis.columns': 'Columns',
+        'axis.rows': 'Rows',
         'cell.pick': 'Pick a session',
         'cell.new': 'New session',
         'cell.loading': 'Opening session…',
@@ -62,7 +55,7 @@ window.__ModuleLoader__.load({
         'cell.empty.hint': 'Pick a session, or start a new one, to run it here.',
         'cell.running': 'Running',
         'create.failed': 'Could not create a session. Try again.',
-        'page.hint': 'Each pane can run a different session.',
+        'page.hint': 'Each pane can run a different session, up to 3×3.',
       },
     };
 
@@ -70,8 +63,9 @@ window.__ModuleLoader__.load({
       return 'dsmp-' + name;
     }
 
-    function sizeOf(layoutId) {
-      return LAYOUTS.find(layout => layout.id === layoutId) ?? LAYOUTS[1];
+    /** Clamp one grid axis into 1..3; anything else falls back to its default. */
+    function axis(value, fallback) {
+      return Number.isInteger(value) && value >= 1 && value <= MAX_COLS ? value : fallback;
     }
 
     function emptyCells() {
@@ -94,8 +88,16 @@ window.__ModuleLoader__.load({
       return cells;
     }
 
+    /** Legacy `{ layout: '2x1' }` storage becomes explicit column and row counts. */
+    function legacyAxes(layout) {
+      if (typeof layout !== 'string') return undefined;
+      const match = /^([1-9])x([1-9])$/.exec(layout);
+      if (match === null) return undefined;
+      return { cols: axis(Number(match[1]), DEFAULT_COLS), rows: axis(Number(match[2]), DEFAULT_ROWS) };
+    }
+
     function loadState() {
-      const fallback = { layout: '2x1', cells: emptyCells() };
+      const fallback = { cols: DEFAULT_COLS, rows: DEFAULT_ROWS, cells: emptyCells() };
       let raw;
       try {
         raw = window.localStorage.getItem(STORAGE_KEY);
@@ -110,8 +112,12 @@ window.__ModuleLoader__.load({
         return fallback;
       }
       if (parsed === null || typeof parsed !== 'object') return fallback;
-      const layout = LAYOUTS.some(entry => entry.id === parsed.layout) ? parsed.layout : fallback.layout;
-      return { layout, cells: normalizeCells(parsed.cells) };
+      const legacy = legacyAxes(parsed.layout);
+      return {
+        cols: axis(parsed.cols ?? legacy?.cols, DEFAULT_COLS),
+        rows: axis(parsed.rows ?? legacy?.rows, DEFAULT_ROWS),
+        cells: normalizeCells(parsed.cells),
+      };
     }
 
     function saveState(state) {
@@ -133,10 +139,12 @@ window.__ModuleLoader__.load({
       '.dsmp-heading { display: flex; flex-direction: column; gap: 1px; min-width: 0; margin-right: 6px; }',
       '.dsmp-title { margin: 0; font-size: 13px; font-weight: 500; line-height: 18px; }',
       '.dsmp-hint { margin: 0; font-size: 11px; line-height: 15px; color: var(--dsw-alias-label-tertiary); }',
-      '.dsmp-seg { display: inline-flex; gap: 2px; padding: 2px; border-radius: var(--dsw-radius-md);',
-      '  background: var(--dsw-alias-bg-layer-2); }',
+      '.dsmp-axis { display: inline-flex; align-items: center; gap: 2px; padding: 2px 6px;',
+      '  border-radius: var(--dsw-radius-md); background: var(--dsw-alias-bg-layer-2); }',
+      '.dsmp-axis-label { margin-right: 2px; font-size: 11px; line-height: 16px;',
+      '  color: var(--dsw-alias-label-tertiary); }',
       '.dsmp-seg-btn { appearance: none; border: 0; background: transparent; color: var(--dsw-alias-label-secondary);',
-      '  font: inherit; font-size: 12px; line-height: 20px; height: 24px; padding: 0 10px;',
+      '  font: inherit; font-size: 12px; line-height: 20px; height: 24px; min-width: 24px; padding: 0 8px;',
       '  border-radius: var(--dsw-radius-sm); cursor: pointer; }',
       '.dsmp-seg-btn:hover { background: var(--dsw-alias-interactive-bg-hover); color: var(--dsw-alias-label-primary); }',
       ".dsmp-seg-btn[aria-pressed='true'] { background: var(--dsw-alias-bg-module-platform);",
@@ -473,7 +481,7 @@ window.__ModuleLoader__.load({
         setState(prev => ({ ...prev, cells: [current, ...prev.cells.slice(1)] }));
       }, [ids, state.cells, face]);
 
-      const geometry = sizeOf(state.layout);
+      const geometry = { cols: state.cols, rows: state.rows };
       const visibleCount = geometry.cols * geometry.rows;
 
       const assign = (index, value, expected) => {
@@ -523,14 +531,25 @@ window.__ModuleLoader__.load({
             h('h1', { className: cn('title') }, t('page.title')),
             h('p', { className: cn('hint') }, t('page.hint')),
           ),
-          h('div', { className: cn('seg'), role: 'group', 'aria-label': t('page.title') },
-            LAYOUTS.map(layout => h('button', {
-              key: layout.id,
+          h('div', { className: cn('axis'), role: 'group', 'aria-label': t('axis.columns') },
+            h('span', { className: cn('axis-label') }, t('axis.columns')),
+            [1, 2, 3].map(count => h('button', {
+              key: 'c' + count,
               type: 'button',
               className: cn('seg-btn'),
-              'aria-pressed': state.layout === layout.id ? 'true' : 'false',
-              onClick: () => setState(prev => ({ ...prev, layout: layout.id })),
-            }, t(layout.label))),
+              'aria-pressed': state.cols === count ? 'true' : 'false',
+              onClick: () => setState(prev => ({ ...prev, cols: count })),
+            }, String(count))),
+          ),
+          h('div', { className: cn('axis'), role: 'group', 'aria-label': t('axis.rows') },
+            h('span', { className: cn('axis-label') }, t('axis.rows')),
+            [1, 2, 3].map(count => h('button', {
+              key: 'r' + count,
+              type: 'button',
+              className: cn('seg-btn'),
+              'aria-pressed': state.rows === count ? 'true' : 'false',
+              onClick: () => setState(prev => ({ ...prev, rows: count })),
+            }, String(count))),
           ),
           h('span', { className: cn('spacer') }),
           notice === '' ? null : h('span', { className: cn('notice'), role: 'status' }, notice),

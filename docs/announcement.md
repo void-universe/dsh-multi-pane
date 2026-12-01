@@ -8,7 +8,7 @@
 
 在做量化研究时我经常需要同时盯好几个会话：一个在跑回测、一个在改策略、一个在查文档。DSH 目前一次只看一个会话，来回切换很打断节奏，所以写了一个插件 **dsh-multi-pane**：
 
-- 左侧栏底部的 **多窗口** 入口，把主区域变成 1 / 2（左右）/ 2（上下）/ 2×2 的网格；
+- 左侧栏底部的 **多窗口** 入口，把主区域变成行列各 1–3 的网格（最多 3×3 九窗口）；
 - 每个格子绑定自己的 Session，对话、输入框、附件、审批、Stop 都能用，多个会话可以同时运行；
 - 每格顶部有会话选择器（自绘下拉，跟随主题），绿点表示该会话正在运行；
 - 布局和每格会话存在浏览器本地，缩小布局只隐藏多余窗口，不关会话；
@@ -38,7 +38,7 @@ dsh plugin --profile <profile> add github:void-universe/dsh-multi-pane
 
 I often keep several Sessions going at once — a backtest running in one, a strategy edit in another, docs lookup in a third. DSH shows one Session at a time, and switching back and forth broke my flow, so I wrote a plugin: **dsh-multi-pane**.
 
-- A **Multi-window** entry at the bottom of the left sidebar turns the main column into a 1 / 2 (side by side) / 2 (stacked) / 2×2 grid.
+- A **Multi-window** entry at the bottom of the left sidebar turns the main column into a grid of 1–3 columns by 1–3 rows (up to 3×3, nine panes).
 - Each pane holds its own Session: transcript, composer, attachments, approvals, and Stop all work in place, and several Sessions run at the same time.
 - Each pane's bar has a themed Session picker; a green dot marks a running turn.
 - Layout and per-pane Sessions persist in browser storage; shrinking the layout hides panes instead of closing them.
